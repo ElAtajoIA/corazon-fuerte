@@ -12,9 +12,12 @@ public class MainActivity extends BridgeActivity {
            de la app y sobrevive a `npx cap sync` y a las recompilaciones.
            v1.93: complemento local Agenda («Elegir de la agenda» para el
            contacto de emergencia, con el selector de contactos del
-           sistema; sin permiso READ_CONTACTS). */
+           sistema; sin permiso READ_CONTACTS).
+           v1.95: complemento local Lectura («Escuchar» con el motor de
+           voz del móvil; el WebView no tiene speechSynthesis). */
         registerPlugin(VozDirectaPlugin.class);
         registerPlugin(AgendaPlugin.class);
+        registerPlugin(LecturaPlugin.class);
         super.onCreate(savedInstanceState);
     }
 }
