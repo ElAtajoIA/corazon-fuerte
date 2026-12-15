@@ -14,10 +14,13 @@ public class MainActivity extends BridgeActivity {
            contacto de emergencia, con el selector de contactos del
            sistema; sin permiso READ_CONTACTS).
            v1.95: complemento local Lectura («Escuchar» con el motor de
-           voz del móvil; el WebView no tiene speechSynthesis). */
+           voz del móvil; el WebView no tiene speechSynthesis).
+           v1.23: complemento local Compartir (selector de apps del
+           sistema al compartir la app; el WebView no lo abre). */
         registerPlugin(VozDirectaPlugin.class);
         registerPlugin(AgendaPlugin.class);
         registerPlugin(LecturaPlugin.class);
+        registerPlugin(CompartirPlugin.class);
         super.onCreate(savedInstanceState);
     }
 }
