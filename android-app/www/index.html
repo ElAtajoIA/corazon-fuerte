@@ -392,8 +392,19 @@ table{width:100%;border-collapse:collapse;font-size:15px}
 th,td{padding:9px 7px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
 th{font-size:14px;color:var(--muted)}
 tr.alerta td{background:var(--danger-bg)}
-.table-wrap{overflow-x:auto;margin:0 -4px;padding:0 4px}
-.table-wrap table{min-width:640px}
+.table-wrap{overflow-x:auto;margin:0 -4px;padding:0 4px;-webkit-overflow-scrolling:touch}
+.table-wrap table{min-width:760px}
+/* v2.04: la tabla de ejercicios tiene 13 columnas; con 640px se aplastaban
+   y las palabras caían letra a letra. Ancho mínimo de verdad y deslizar. */
+.table-wrap.tabla-ejercicios table{min-width:1340px;font-size:16px}
+.table-wrap.tabla-ejercicios th{font-size:15px;white-space:nowrap}
+.table-wrap.tabla-ejercicios td{white-space:nowrap;overflow-wrap:normal;word-break:normal;padding:10px 9px}
+.table-wrap.tabla-ejercicios td:nth-child(2){min-width:150px;max-width:190px;white-space:normal}
+.table-wrap.tabla-ejercicios td:nth-child(11){min-width:230px;max-width:260px;white-space:normal}
+.table-wrap.tabla-ejercicios td:nth-child(12){min-width:140px;white-space:normal}
+.table-wrap.tabla-ejercicios td:nth-child(13){min-width:205px}
+.tabla-pista{font-size:15px;margin:6px 0}
+.valor-raro{color:var(--danger,#c0392b);text-decoration:underline wavy;text-underline-offset:4px}
 .kv{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;font-size:16px}
 .kv dt{font-weight:700;color:var(--muted)}
 .kv dd{margin:0}
@@ -461,31 +472,21 @@ footer a{color:var(--muted)}
 .fila-corregir{flex:none;min-height:44px;padding:6px 12px;border:1.5px solid var(--link);border-radius:10px;background:var(--card);color:var(--link);font-weight:700;font-size:15px;cursor:pointer;margin-top:1px}
 .fila-mini{flex:none;min-height:32px;padding:4px 12px;border-radius:999px;border:1.5px solid var(--link);background:var(--card);color:var(--link);font-weight:700;font-size:14px;cursor:pointer}
 .table-wrap.fit table{min-width:0}
-/* v1.60: tabla de marchas a pantalla completa. Overlay CSS (position:fixed),
-   sin la API Fullscreen (poco fiable en WebView): la MISMA tabla se mueve dentro
-   del overlay, así que son los mismos datos y columnas. Dentro, la tabla usa
-   todo el ancho con columnas fijas: cabe a lo ancho a 390 px sin desplazar de
-   lado; si hay muchas filas, se baja con el dedo (desplazamiento vertical). */
+/* v2.04: tabla de ejercicios a pantalla completa. Overlay CSS
+   (position:fixed), sin la API Fullscreen (poco fiable en WebView): la
+   MISMA tabla se mueve dentro del overlay. Antes se forzaban las 13
+   columnas en el ancho del móvil y el texto caía en vertical; ahora la
+   tabla conserva su ancho, letra grande, cabecera fija arriba y se
+   desliza de lado con el dedo. */
 #overlay-tabla{position:fixed;inset:0;z-index:70;background:var(--bg);color:var(--ink);overflow-y:auto;padding:10px 8px 24px}
 #overlay-tabla[hidden]{display:none}
-.overlay-tabla-barra{display:flex;gap:10px;align-items:center;justify-content:space-between;margin-bottom:10px}
+.overlay-tabla-barra{display:flex;gap:10px;align-items:center;justify-content:space-between;margin-bottom:6px}
 .overlay-tabla-barra h2{margin:0}
 #btn-cerrar-tabla{width:auto;min-height:52px;margin:0;padding:12px 18px;font-size:17px;flex:none}
-#overlay-tabla .table-wrap{overflow-x:visible;margin:0;padding:0}
-#overlay-tabla table{table-layout:fixed;width:100%;min-width:0}
-#overlay-tabla th,#overlay-tabla td{padding:5px 3px;font-size:12px;overflow-wrap:anywhere;vertical-align:middle}
-#overlay-tabla th{font-size:11px}
-#overlay-tabla th:nth-child(1),#overlay-tabla td:nth-child(1){width:20%}
-#overlay-tabla th:nth-child(2),#overlay-tabla td:nth-child(2){width:7%}
-#overlay-tabla th:nth-child(3),#overlay-tabla td:nth-child(3){width:8%}
-#overlay-tabla th:nth-child(4),#overlay-tabla td:nth-child(4){width:8%}
-#overlay-tabla th:nth-child(5),#overlay-tabla td:nth-child(5){width:7%}
-#overlay-tabla th:nth-child(6),#overlay-tabla td:nth-child(6){width:7%}
-#overlay-tabla th:nth-child(7),#overlay-tabla td:nth-child(7){width:8%}
-#overlay-tabla th:nth-child(8),#overlay-tabla td:nth-child(8){width:10%}
-#overlay-tabla th:nth-child(9),#overlay-tabla td:nth-child(9){width:11%}
-#overlay-tabla th:nth-child(10),#overlay-tabla td:nth-child(10){width:14%}
-#overlay-tabla [data-del-walk]{min-height:44px;padding:6px 2px;font-size:11px;white-space:nowrap}
+#overlay-tabla .table-wrap{overflow-x:auto;overflow-y:visible;margin:0;padding:0;-webkit-overflow-scrolling:touch}
+#overlay-tabla table{table-layout:auto;width:max-content;min-width:1340px}
+#overlay-tabla th{position:sticky;top:0;background:var(--bg);z-index:1}
+#overlay-tabla [data-corr-walk],#overlay-tabla [data-del-walk]{min-height:48px;padding:11px 18px;font-size:16px;white-space:nowrap}
 #overlay-tabla .semaforo-mini{min-width:0}
 .thumb{max-width:100%;border-radius:12px;border:1px solid var(--line);margin-top:10px}
 .titulo-hoy{text-align:center;font-size:24px;margin:2px 0 14px}
@@ -870,6 +871,7 @@ body.skin-verde #btn-menu,body.skin-paso #btn-menu{pointer-events:none;cursor:de
     <textarea id="t-obs" placeholder="Cómo te encuentras, qué estabas haciendo…"></textarea>
     <button type="button" class="mic-btn" id="btn-voz-obs" style="display:none">🎤 Dictar observaciones</button>
     <button type="button" class="mic-btn" id="btn-voz-tension" style="display:none">🎤 Dictar tensión y pulso</button>
+    <div id="tension-validacion-aviso"></div>
     <button class="btn" id="btn-guardar-tension">Guardar tensión y pulso</button> <button class="btn secondary" id="btn-cancelar-tension" hidden>Cancelar corrección</button>
     </div>
     </div>
@@ -1737,7 +1739,7 @@ body.skin-verde #btn-menu,body.skin-paso #btn-menu{pointer-events:none;cursor:de
     <p class="muted">Para pasar tus datos a otro móvil: 1) pulsa «Descargar copia» y guarda el archivo; 2) pásalo al otro móvil por correo, WhatsApp o Drive; 3) en el otro móvil, abre la app, pulsa «Importar copia» y elige el archivo.</p>
     <button class="btn secondary" id="btn-borrar-todo" style="color:var(--link);border-color:var(--link)">Borrar todos mis datos</button>
     <p class="muted" id="version-app">Versión 1.21</p>
-    <p class="muted"><b>Qué cambia en la 1.21:</b><br>· <b>En la hoja de Google Sheets, cada tensión leída de una foto lleva un enlace «Ver foto» para abrir la foto del tensiómetro con un clic.</b><br>· <b>Si quieres, las fotos que haces (tensiómetro, alimentos y cajas de medicina) se guardan en tu Google Drive, separadas por carpetas. Se enciende en Configuración, en «Fotos en tu Drive».</b><br>· <b>Elige tu comunidad autónoma en Configuración: el botón de emergencia pondrá siempre tu número, 061 donde lo hay y 112 en el resto.</b><br>· <b>En Hoy, la próxima pastilla va encima de la última tensión.</b><br>· <b>La próxima revisión solo sale en Hoy si faltan 5 días o menos; el resto del tiempo está en Mis datos.</b><br>· <b>Arreglado el escáner de código de barras en la app y la lectura de fotos de alimentos.</b><br>· <b>Ahora puedes añadir varios contactos de emergencia: con SMS el aviso llega a todos a la vez.</b><br>· <b>El botón de emergencia muestra el 061 en las comunidades que lo tienen y el 112 en el resto.</b><br>· <b>Gracias a María Alonso y María Lacarta por facilitarnos el Manual Mindfulness.</b><br>· <b>Al añadir una actividad a Tu día, el menú se cierra y vuelves a tu día.</b><br>· <b>La app ya no pide el permiso de ubicación al abrir; solo lo pide al pulsar el botón de emergencia.</b><br>· <b>«Escuchar» también funciona dentro de la app de Android.</b><br>· <b>Ubicación en la app:</b> el botón verde ya consigue tu ubicación dentro de la app de Android para mandarla a tu contacto de emergencia.<br>· <b>Elegir de la agenda también funciona dentro de la app de Android.</b><br>· <b>Actividad libre:</b> añade a Tu día tu propia actividad (nadar, bailar…), con su tiempo y el BORG si quieres anotarlo.<br>· <b>Mindfulness como página web:</b> los vídeos y audios en su propio apartado, el manual agrupado con subtítulos y la bibliografía en tarjetas, una por libro o web, con su botón.<br>· <b>Cómo avisar (WhatsApp o SMS):</b> en Configuración, junto al contacto de emergencia, eliges si el botón verde avisa por WhatsApp o por SMS.<br>· <b>Compartir la app:</b> desde el menú puedes compartir Corazón Fuerte con quien quieras.<br>· <b>Botón de ubicación junto al 112:</b> manda tu ubicación por WhatsApp a tu contacto de emergencia cuando necesitas que vengan a buscarte sin que sea una emergencia del 112. La primera vez sale un aviso explicando que hay que añadir el contacto de confianza en Configuración.<br>· <b>Emergencias según el país:</b> el botón de emergencias muestra el número del país donde estás, detectado automáticamente; 112 si no se puede detectar.<br>· <b>Bibliografía corregida:</b> la cita «El reencuentro científico con la compasión» no era un libro de 2020: es un capítulo de 2014 dentro del libro «Mindfulness y ciencia», y ahora lo dice y enlaza a él.<br>· <b>Vídeos de Vicente Simón directos:</b> en Mindfulness, la tarjeta de Vicente Simón enlaza directa a sus vídeos (mindfulnessvicentesimon.com/videos), en lugar del CD de audios.<br>· <b>Gráficas con desplegables:</b> en Gráficas, los datos, las fechas y la comparación se eligen ahora con desplegables en vez de botones.<br>· Basada en la web v1.85: <b>Se arregla el guardado en Sheets:</b> la pestaña Andar se escribía con un rango corto (A1:I) y la hoja rechazaba el guardado, así que no se guardaba ninguna pestaña. Ahora el rango cubre las 12 columnas (A1:L) y la hoja se guarda entera.<br>· Basada en la web v1.85: <b>Mindfulness en desplegables:</b> cada tarjeta está en su propio desplegable, cerrado al empezar, para que la sección no se vea toda desplegada. Toca un título para leerlo.<br>· Basada en la web v1.85: <b>Sección nueva: Gráficas:</b> en el menú, un panel para ver cómo vas: eliges un dato (andar, tensión, sueño, peso, pasos, oxígeno o azúcar), eliges las fechas y ves la gráfica. Puedes comparar un mes con el anterior, o un dato con otro en las mismas fechas.<br>· Basada en la web v1.85: <b>La hoja de Sheets se ve más bonita:</b> la primera fila de cada pestaña va con color y queda fija al bajar.<br>· Basada en la web v1.85: <b>«Tu día» solo enseña lo que toca hoy:</b> si un widget toca lunes, miércoles y viernes, los demás días no se ve (antes salía en gris con «Hoy no toca»). Los días se siguen eligiendo igual, con el botón «Días».<br>· Basada en la web v1.84: <b>Mindfulness, del Manual Mindfulness:</b> 11 tarjetas nuevas del manual de María Alonso y María Lacarta (Rehabilitación Cardiaca, Hospital Nuestra Señora de Gracia de Zaragoza, «Aprende a Cuidarte» 2026): el estrés crónico y el piloto automático, la actitud apropiada, lo que aporta la presencia, por qué practicar, la respiración consciente, la observación sin juicio y el escaneo corporal paso a paso, meditaciones informales, momentos de pausa y cómo crear el hábito. Y en la bibliografía, dos libros de Vicente Simón y los audios y vídeos de García Campayo.<br>· Basada en la web v1.83: <b>Tareas hechas:</b> tocar una tarea ya hecha en «Tu día» la abre ahí mismo con sus valores de hoy, para verlos o corregirlos: tensión, marcha, fuerza, peso, sueño, oxígeno, pasos y azúcar. Al guardar se actualiza el registro de hoy, sin duplicarlo. La medicación hecha se abre igual que cuando falta, para marcar o desmarcar tomas.<br>· Basada en la web v1.82: <b>en Mindfulness se corrigieron los enlaces</b> de Vicente Simón y Javier García Campayo, que no llevaban a ningún sitio: ahora apuntan a sus páginas web; y <b>los 7 vídeos de Paloma Sainz se abren directamente en YouTube</b> al tocar cada título.<br>· Basada en la web v1.81: <b>el widget «Ejercicio de fuerza» ya abre su propio formulario en «Tu día»:</b> Tiempo (min), Repeticiones y Peso (kg), sin salir de la pantalla principal. Con el botón «Días» eliges en qué días aparece (por ejemplo, lunes, miércoles y viernes).<br>· Basada en la web v1.80: <b>los widgets de «Tu día» se pueden editar</b> (elegir sus días); al guardar un valor vuelves a «Tu día»; los valores apuntados se pueden corregir; el asistente ya no vuelve a aparecer solo; y <b>al tocar un aviso de una pastilla se abre «Tu día» con esa medicación desplegada.</b><br>· Basada en la web v1.79: <b>nueva sección Mindfulness</b> en el menú, con la sesión de rehabilitación cardiaca y los audios y vídeos de relajación de los profesionales de la bibliografía.<br>· Basada en la web v1.78: <b>en el Pastillero puedes ver y corregir días pasados:</b> botones Hoy y Ayer y un calendario para otro día. Marcas o desmarcas las tomas de ese día, con confirmación de guardado. El stock se ajusta igual que hoy y las alarmas no se tocan.<br>· Basada en la web v1.77: <b>el cuadro del 112 ahora siempre es rojo.</b> <b>La cabecera cambia:</b> el logo del corazón con las tres rayas abre el menú, y el nombre te lleva a la pantalla de inicio. <b>El aspecto se cambia solo en Configuración:</b> ya no hay botón en «Tu día»; cada 15 aperturas la app te lo recuerda.<br>· Basada en la web v1.76: <b>si ya te has tomado la pastilla, su aviso ya no salta.</b> Al marcar la toma, la app cancela el aviso de hoy y lo programa para la próxima vez que toque. Si la desmarcas, el aviso vuelve.<br>· Basada en la web v1.75: el botón «Foto al tensiómetro» ya no queda tapado por la cabecera al pulsar «Tomar la tensión» (lo mismo al apuntar una marcha).<br>· Basada en la web v1.74: nuevo widget «Azúcar» en «Tu día» para apuntar el azúcar en sangre (mg/dL), con sus días a elegir. La app solo apunta el número: no dice si está bien o mal.<br>· Basada en la web v1.73: widgets de peso, ejercicio de fuerza, sueño, oxígeno y pasos en «Tu día», cada uno con sus días.<br>· Basada en la web v1.72: el paseo se puede añadir varias veces a «Tu día».<br>· Basada en la web v1.71: asistente «Por dónde empezar» al entrar por primera vez, la clave de Gemini se comprueba al guardarla y botón grande «Seguir sin clave».<br>· La cabecera ya no queda cortada bajo la barra de estado del móvil.<br>· Basada en la web v5: 7 skins nuevas (Minimal, Día, Enorme, Verde botica, Semana en vista, Un paso a la vez y Voz). Solo cambia la presentación; la lógica no cambia.<br>· Basada en la web v1.70: cada pastilla con sus días de la semana.<br>· Basada en la web v1.69: «Tus límites» y «Lista de la compra» justo debajo de la foto, y «Qué comer» plegado.<br>· Piel «Minimal» con tarjetas más limpias.<br>· Modo minimalista en Configuración → Aspecto: Hoy solo muestra lo de hoy (próxima pastilla, marcha y última tensión), lo demás detrás de «Ver más».<br>· Nueva piel «Minimal» en Configuración → Aspecto (blanco roto, un solo azul, sin sombras). «Pregúntale a CorazónIA» responde con tus datos y con información general sobre el cuidado del corazón. Los botones de voz ya no están: en algunos móviles no funcionaban. La pregunta se escribe, y el micrófono del teclado sigue funcionando para dictarla.<br>· <b>Se arregló el error al guardar en Sheets.</b> En algunas hojas antiguas faltaba la pestaña de Peso y el guardado fallaba. Ahora la app crea ella misma las pestañas que falten antes de guardar.<br>· <b>Tabla completa.</b> En «Mis marchas» ya no parece un botón: solo el texto con el símbolo, sin halo.<br>· <b>Informe en PDF.</b> En «Informe para el Médico» puedes descargar el informe como PDF.<br>· <b>Fotos más ligeras.</b> Las fotos que se envían a Gemini se comprimen antes.<br>· <b>Importar la caminata de hoy</b> desde tu app de salud (Health Connect).<br>· <b>Avisos de las pastillas.</b> Ahora suenan a su hora, aunque la app esté cerrada.</p>
+    <p class="muted"><b>Qué cambia en la 1.21:</b><br>· <b>La tabla completa de «Mis ejercicios» ya se lee bien en el móvil: letra grande y se desliza de lado, sin palabras partidas en vertical.</b><br>· <b>Si una foto o un apunte trae un número imposible (por ejemplo un pulso de 6281), la app te avisa y no lo guarda hasta corregirlo.</b><br>· <b>Ahora tu hoja de Google lleva gráficas de tensión, peso y minutos andando, en una pestaña nueva llamada «Gráficas». Se crean solas al guardar en Sheets.</b><br>· <b>En la hoja de Google Sheets, cada tensión leída de una foto lleva un enlace «Ver foto» para abrir la foto del tensiómetro con un clic.</b><br>· <b>Si quieres, las fotos que haces (tensiómetro, alimentos y cajas de medicina) se guardan en tu Google Drive, separadas por carpetas. Se enciende en Configuración, en «Fotos en tu Drive».</b><br>· <b>Elige tu comunidad autónoma en Configuración: el botón de emergencia pondrá siempre tu número, 061 donde lo hay y 112 en el resto.</b><br>· <b>En Hoy, la próxima pastilla va encima de la última tensión.</b><br>· <b>La próxima revisión solo sale en Hoy si faltan 5 días o menos; el resto del tiempo está en Mis datos.</b><br>· <b>Arreglado el escáner de código de barras en la app y la lectura de fotos de alimentos.</b><br>· <b>Ahora puedes añadir varios contactos de emergencia: con SMS el aviso llega a todos a la vez.</b><br>· <b>El botón de emergencia muestra el 061 en las comunidades que lo tienen y el 112 en el resto.</b><br>· <b>Gracias a María Alonso y María Lacarta por facilitarnos el Manual Mindfulness.</b><br>· <b>Al añadir una actividad a Tu día, el menú se cierra y vuelves a tu día.</b><br>· <b>La app ya no pide el permiso de ubicación al abrir; solo lo pide al pulsar el botón de emergencia.</b><br>· <b>«Escuchar» también funciona dentro de la app de Android.</b><br>· <b>Ubicación en la app:</b> el botón verde ya consigue tu ubicación dentro de la app de Android para mandarla a tu contacto de emergencia.<br>· <b>Elegir de la agenda también funciona dentro de la app de Android.</b><br>· <b>Actividad libre:</b> añade a Tu día tu propia actividad (nadar, bailar…), con su tiempo y el BORG si quieres anotarlo.<br>· <b>Mindfulness como página web:</b> los vídeos y audios en su propio apartado, el manual agrupado con subtítulos y la bibliografía en tarjetas, una por libro o web, con su botón.<br>· <b>Cómo avisar (WhatsApp o SMS):</b> en Configuración, junto al contacto de emergencia, eliges si el botón verde avisa por WhatsApp o por SMS.<br>· <b>Compartir la app:</b> desde el menú puedes compartir Corazón Fuerte con quien quieras.<br>· <b>Botón de ubicación junto al 112:</b> manda tu ubicación por WhatsApp a tu contacto de emergencia cuando necesitas que vengan a buscarte sin que sea una emergencia del 112. La primera vez sale un aviso explicando que hay que añadir el contacto de confianza en Configuración.<br>· <b>Emergencias según el país:</b> el botón de emergencias muestra el número del país donde estás, detectado automáticamente; 112 si no se puede detectar.<br>· <b>Bibliografía corregida:</b> la cita «El reencuentro científico con la compasión» no era un libro de 2020: es un capítulo de 2014 dentro del libro «Mindfulness y ciencia», y ahora lo dice y enlaza a él.<br>· <b>Vídeos de Vicente Simón directos:</b> en Mindfulness, la tarjeta de Vicente Simón enlaza directa a sus vídeos (mindfulnessvicentesimon.com/videos), en lugar del CD de audios.<br>· <b>Gráficas con desplegables:</b> en Gráficas, los datos, las fechas y la comparación se eligen ahora con desplegables en vez de botones.<br>· Basada en la web v1.85: <b>Se arregla el guardado en Sheets:</b> la pestaña Andar se escribía con un rango corto (A1:I) y la hoja rechazaba el guardado, así que no se guardaba ninguna pestaña. Ahora el rango cubre las 12 columnas (A1:L) y la hoja se guarda entera.<br>· Basada en la web v1.85: <b>Mindfulness en desplegables:</b> cada tarjeta está en su propio desplegable, cerrado al empezar, para que la sección no se vea toda desplegada. Toca un título para leerlo.<br>· Basada en la web v1.85: <b>Sección nueva: Gráficas:</b> en el menú, un panel para ver cómo vas: eliges un dato (andar, tensión, sueño, peso, pasos, oxígeno o azúcar), eliges las fechas y ves la gráfica. Puedes comparar un mes con el anterior, o un dato con otro en las mismas fechas.<br>· Basada en la web v1.85: <b>La hoja de Sheets se ve más bonita:</b> la primera fila de cada pestaña va con color y queda fija al bajar.<br>· Basada en la web v1.85: <b>«Tu día» solo enseña lo que toca hoy:</b> si un widget toca lunes, miércoles y viernes, los demás días no se ve (antes salía en gris con «Hoy no toca»). Los días se siguen eligiendo igual, con el botón «Días».<br>· Basada en la web v1.84: <b>Mindfulness, del Manual Mindfulness:</b> 11 tarjetas nuevas del manual de María Alonso y María Lacarta (Rehabilitación Cardiaca, Hospital Nuestra Señora de Gracia de Zaragoza, «Aprende a Cuidarte» 2026): el estrés crónico y el piloto automático, la actitud apropiada, lo que aporta la presencia, por qué practicar, la respiración consciente, la observación sin juicio y el escaneo corporal paso a paso, meditaciones informales, momentos de pausa y cómo crear el hábito. Y en la bibliografía, dos libros de Vicente Simón y los audios y vídeos de García Campayo.<br>· Basada en la web v1.83: <b>Tareas hechas:</b> tocar una tarea ya hecha en «Tu día» la abre ahí mismo con sus valores de hoy, para verlos o corregirlos: tensión, marcha, fuerza, peso, sueño, oxígeno, pasos y azúcar. Al guardar se actualiza el registro de hoy, sin duplicarlo. La medicación hecha se abre igual que cuando falta, para marcar o desmarcar tomas.<br>· Basada en la web v1.82: <b>en Mindfulness se corrigieron los enlaces</b> de Vicente Simón y Javier García Campayo, que no llevaban a ningún sitio: ahora apuntan a sus páginas web; y <b>los 7 vídeos de Paloma Sainz se abren directamente en YouTube</b> al tocar cada título.<br>· Basada en la web v1.81: <b>el widget «Ejercicio de fuerza» ya abre su propio formulario en «Tu día»:</b> Tiempo (min), Repeticiones y Peso (kg), sin salir de la pantalla principal. Con el botón «Días» eliges en qué días aparece (por ejemplo, lunes, miércoles y viernes).<br>· Basada en la web v1.80: <b>los widgets de «Tu día» se pueden editar</b> (elegir sus días); al guardar un valor vuelves a «Tu día»; los valores apuntados se pueden corregir; el asistente ya no vuelve a aparecer solo; y <b>al tocar un aviso de una pastilla se abre «Tu día» con esa medicación desplegada.</b><br>· Basada en la web v1.79: <b>nueva sección Mindfulness</b> en el menú, con la sesión de rehabilitación cardiaca y los audios y vídeos de relajación de los profesionales de la bibliografía.<br>· Basada en la web v1.78: <b>en el Pastillero puedes ver y corregir días pasados:</b> botones Hoy y Ayer y un calendario para otro día. Marcas o desmarcas las tomas de ese día, con confirmación de guardado. El stock se ajusta igual que hoy y las alarmas no se tocan.<br>· Basada en la web v1.77: <b>el cuadro del 112 ahora siempre es rojo.</b> <b>La cabecera cambia:</b> el logo del corazón con las tres rayas abre el menú, y el nombre te lleva a la pantalla de inicio. <b>El aspecto se cambia solo en Configuración:</b> ya no hay botón en «Tu día»; cada 15 aperturas la app te lo recuerda.<br>· Basada en la web v1.76: <b>si ya te has tomado la pastilla, su aviso ya no salta.</b> Al marcar la toma, la app cancela el aviso de hoy y lo programa para la próxima vez que toque. Si la desmarcas, el aviso vuelve.<br>· Basada en la web v1.75: el botón «Foto al tensiómetro» ya no queda tapado por la cabecera al pulsar «Tomar la tensión» (lo mismo al apuntar una marcha).<br>· Basada en la web v1.74: nuevo widget «Azúcar» en «Tu día» para apuntar el azúcar en sangre (mg/dL), con sus días a elegir. La app solo apunta el número: no dice si está bien o mal.<br>· Basada en la web v1.73: widgets de peso, ejercicio de fuerza, sueño, oxígeno y pasos en «Tu día», cada uno con sus días.<br>· Basada en la web v1.72: el paseo se puede añadir varias veces a «Tu día».<br>· Basada en la web v1.71: asistente «Por dónde empezar» al entrar por primera vez, la clave de Gemini se comprueba al guardarla y botón grande «Seguir sin clave».<br>· La cabecera ya no queda cortada bajo la barra de estado del móvil.<br>· Basada en la web v5: 7 skins nuevas (Minimal, Día, Enorme, Verde botica, Semana en vista, Un paso a la vez y Voz). Solo cambia la presentación; la lógica no cambia.<br>· Basada en la web v1.70: cada pastilla con sus días de la semana.<br>· Basada en la web v1.69: «Tus límites» y «Lista de la compra» justo debajo de la foto, y «Qué comer» plegado.<br>· Piel «Minimal» con tarjetas más limpias.<br>· Modo minimalista en Configuración → Aspecto: Hoy solo muestra lo de hoy (próxima pastilla, marcha y última tensión), lo demás detrás de «Ver más».<br>· Nueva piel «Minimal» en Configuración → Aspecto (blanco roto, un solo azul, sin sombras). «Pregúntale a CorazónIA» responde con tus datos y con información general sobre el cuidado del corazón. Los botones de voz ya no están: en algunos móviles no funcionaban. La pregunta se escribe, y el micrófono del teclado sigue funcionando para dictarla.<br>· <b>Se arregló el error al guardar en Sheets.</b> En algunas hojas antiguas faltaba la pestaña de Peso y el guardado fallaba. Ahora la app crea ella misma las pestañas que falten antes de guardar.<br>· <b>Tabla completa.</b> En «Mis marchas» ya no parece un botón: solo el texto con el símbolo, sin halo.<br>· <b>Informe en PDF.</b> En «Informe para el Médico» puedes descargar el informe como PDF.<br>· <b>Fotos más ligeras.</b> Las fotos que se envían a Gemini se comprimen antes.<br>· <b>Importar la caminata de hoy</b> desde tu app de salud (Health Connect).<br>· <b>Avisos de las pastillas.</b> Ahora suenan a su hora, aunque la app esté cerrada.</p>
     <p class="muted"><b>Qué cambia en la v1.97:</b><br>· <b>Ahora puedes añadir varios contactos de emergencia: con SMS el aviso llega a todos a la vez.</b><br>· <b>El botón de emergencia muestra el 061 en las comunidades que lo tienen y el 112 en el resto.</b><br>· <b>Gracias a María Alonso y María Lacarta por facilitarnos el Manual Mindfulness.</b></p>
     <p class="muted"><b>Qué cambia en la v1.96:</b><br>· <b>Al añadir una actividad a Tu día, el menú se cierra y vuelves a tu día.</b></p>
     <p class="muted"><b>Qué cambia en la v1.95:</b><br>· <b>La app ya no pide el permiso de ubicación al abrir; solo lo pide al pulsar el botón de emergencia.</b><br>· <b>«Escuchar» también funciona dentro de la app de Android.</b></p>
@@ -1794,7 +1796,7 @@ body.skin-verde #btn-menu,body.skin-paso #btn-menu{pointer-events:none;cursor:de
 
 <!-- v1.60: tabla de marchas a pantalla completa (overlay; la tabla real se mueve aquí dentro al abrir). -->
 <div id="overlay-tabla" hidden>
-  <div class="overlay-tabla-barra"><h2>Mis marchas</h2><button type="button" class="btn secondary" id="btn-cerrar-tabla">✕ Cerrar</button></div>
+  <div class="overlay-tabla-barra"><h2>Mis ejercicios</h2><button type="button" class="btn secondary" id="btn-cerrar-tabla">✕ Cerrar</button></div>
   <div id="overlay-tabla-cuerpo"></div>
 </div>
 
@@ -5376,7 +5378,8 @@ var SHEET_TAB_PESO = "Peso"; /* v1.57: pestañas de Mis datos */
 var SHEET_TAB_SUENO = "Sueño";
 var SHEET_TAB_SPO2 = "Oxígeno";
 var SHEET_TAB_PASOS = "Pasos";
-var SHEET_TAB_GLUCOSA = "Azúcar";
+var SHEET_TAB_GLUCOSA = "Azúcar"
+var SHEET_TAB_GRAFICAS = "Gráficas"; /* v2.03 */;
 var SHEET_ID_KEY = "corazon-fuerte-sheet-id";
 var SHEET_URL_KEY = "corazon-fuerte-sheet-url";
 var SHEET_LAST_KEY = "corazon-fuerte-sheet-ultima";
@@ -6435,7 +6438,7 @@ function renderWalks(){ var el = $("lista-marchas");
     var row = '<tr class="'+(al.length?"alerta":"")+'"><td>'+fmtFecha(w.fecha)+'</td><td>'+esc(tipoEjercicioTitulo(w.tipo, w.nombre))+'</td><td>'+esc(w.reposo||"—")+'</td><td>'+esc(w.medio||"—")+'</td><td>'+esc(w.maximo||"—")+'</td><td>'+esc(w.borg||"—")+'</td><td>'+esc(w.minutos||"—")+'</td><td>'+esc(w.km||"—")+'</td><td>'+esc(w.peso ? String(w.peso).replace(".", ",") + " kg" : "—")+'</td><td>'+esc(w.reps||"—")+'</td><td>'+esc(w.comentarios||"—")+'</td><td>'+borgSemaforoHTML(w)+'</td><td><button class="btn small" data-corr-walk="'+w.id+'">Corregir</button> <button class="btn small secondary" data-del-walk="'+w.id+'">Borrar</button></td></tr>';
     if(al.length) row += '<tr class="alerta"><td colspan="13"><span class="pill bad">⚠️ '+esc(al.join("; "))+'</span></td></tr>';
     return row; }).join("");
-  el.innerHTML = '<div class="table-wrap"><table><tr><th>Fecha</th><th>Tipo</th><th>Reposo</th><th>Medio</th><th>Máximo</th><th>BORG</th><th>Min</th><th>Km</th><th>Peso</th><th>Rep.</th><th>Comentarios</th><th>Semáforo BORG</th><th></th></tr>' + rows + '</table></div>';
+  el.innerHTML = '<p class="muted tabla-pista">Desliza la tabla de lado para ver todas las columnas.</p><div class="table-wrap tabla-ejercicios"><table><tr><th>Fecha</th><th>Tipo</th><th>Reposo</th><th>Medio</th><th>Máximo</th><th>BORG</th><th>Min</th><th>Km</th><th>Peso</th><th>Rep.</th><th>Comentarios</th><th>Semáforo BORG</th><th></th></tr>' + rows + '</table></div>';
   Array.prototype.forEach.call(el.querySelectorAll("[data-del-walk]"), function(b){ b.addEventListener("click", function(){ if(!confirm("¿Borrar este ejercicio?")) return; data.walks = data.walks.filter(function(w){ return w.id !== b.getAttribute("data-del-walk"); }); saveAll(); scheduleSheetSync(); toast("Ejercicio borrado."); renderAll(); }); });
   Array.prototype.forEach.call(el.querySelectorAll("[data-corr-walk]"), function(b){ b.addEventListener("click", function(){ corregirWalk(b.getAttribute("data-corr-walk")); }); }); }
 
@@ -6972,7 +6975,34 @@ function corregirTension(id){
   var c = $("btn-cancelar-tension"); if(c) c.hidden = false;
   var bloque = $("tension-apuntar-bloque"); if(bloque) bloque.scrollIntoView({ behavior: "smooth", block: "start" });
 }
-function addTension(sis, dia, pulso, obs, origen, fotoEnlace){ var t = { id: uid(), fecha: (tFechaAuto && $("t-fecha").value === tFechaAuto) ? ahoraLocal() : ($("t-fecha").value || ahoraLocal()), sistolica: String(sis||"").trim(), diastolica: String(dia||"").trim(), pulso: String(pulso||"").trim(), observaciones: String(obs||"").trim(), origen: origen || "manual" };
+/* v2.04: una foto leyó pulso 6281 y se guardó. Antes de guardar se
+   comprueba que los números puedan ser de verdad; si alguno es
+   imposible, no se guarda y se señala para corregirlo. */
+function erroresTension(sis, dia, pulso){
+  var errores = [];
+  function mira(valor, nombre, min, max, unidad){
+    if(valor == null || String(valor).trim() === "") return;
+    var n = Number(String(valor).replace(",", "."));
+    if(isNaN(n) || n < min || n > max)
+      errores.push({ campo: nombre, texto: "El dato raro es " + nombre + ": pone " + valor + (unidad ? " " + unidad : "") + ", y eso no puede ser. Lo normal es entre " + min + " y " + max + ". Corrígelo antes de guardar." });
+  }
+  mira(sis, "la tensión alta", 60, 260, "");
+  mira(dia, "la tensión baja", 30, 160, "");
+  mira(pulso, "el pulso", 30, 220, "l.p.m.");
+  return errores;
+}
+function mostrarErroresTension(errores){
+  var caja = $("tension-validacion-aviso");
+  if(caja) caja.innerHTML = '<div class="warnbox"><b>⚠️ Revisa este dato, no se ha guardado.</b><br>' + errores.map(function(e){ return esc(e.texto); }).join("<br>") + '</div>';
+  toast("⚠️ " + errores[0].texto);
+  var id = errores[0].campo === "el pulso" ? "t-pulso" : (errores[0].campo === "la tensión alta" ? "t-sis" : "t-dia");
+  var campo = $(id);
+  if(campo){ campo.scrollIntoView({ behavior: "smooth", block: "center" }); campo.focus(); campo.select(); }
+}
+function addTension(sis, dia, pulso, obs, origen, fotoEnlace){
+  var erroresVal = erroresTension(sis, dia, pulso);
+  if(erroresVal.length){ mostrarErroresTension(erroresVal); return false; }
+  var cajaVal = $("tension-validacion-aviso"); if(cajaVal) cajaVal.innerHTML = ""; var t = { id: uid(), fecha: (tFechaAuto && $("t-fecha").value === tFechaAuto) ? ahoraLocal() : ($("t-fecha").value || ahoraLocal()), sistolica: String(sis||"").trim(), diastolica: String(dia||"").trim(), pulso: String(pulso||"").trim(), observaciones: String(obs||"").trim(), origen: origen || "manual" };
   if(!t.sistolica && !t.diastolica && !t.pulso){ toast("Pon al menos la tensión o el pulso."); return false; }
   data.tensions.push(t); data.tensions.sort(function(a,b){ return (a.fecha<b.fecha?1:-1); }); saveAll(); scheduleSheetSync(); /* v1.39: la tensión también va a Sheets (pestaña Tensión) */ renderAll();
   /* v2.02: cuando la foto termina de subirse, su enlace queda en el
@@ -6985,6 +7015,8 @@ $("btn-guardar-tension").addEventListener("click", function(){
     var t = null; data.tensions.forEach(function(x){ if(x.id === editandoTensionId) t = x; });
     if(t){
       if(!$("t-sis").value.trim() && !$("t-dia").value.trim() && !$("t-pulso").value.trim()){ toast("Pon al menos la tensión o el pulso."); return; }
+      var erroresCorr = erroresTension($("t-sis").value, $("t-dia").value, $("t-pulso").value);
+      if(erroresCorr.length){ mostrarErroresTension(erroresCorr); return; }
       t.sistolica = $("t-sis").value.trim(); t.diastolica = $("t-dia").value.trim(); t.pulso = $("t-pulso").value.trim(); t.observaciones = $("t-obs").value.trim();
       t.fecha = $("t-fecha").value || t.fecha;
       data.tensions.sort(function(a,b){ return (a.fecha<b.fecha?1:-1); });
@@ -8959,6 +8991,63 @@ async function putSheetValues(sheetId, range, values){ var wr = await sheetsFetc
 async function putSheetValuesConReintento(sheetId, range, values){
   try{ return await putSheetValues(sheetId, range, values); }
   catch(e){ if(/Unable to parse range/.test(e.message || "")){ await ensureSheetTabs(sheetId); return await putSheetValues(sheetId, range, values); } throw e; } }
+/* v2.03: pestaña «Gráficas» en la hoja de Sheets, con gráficos de
+   líneas sobre los datos ya escritos. Se crea una sola vez: si la
+   pestaña ya tiene gráficos, no se toca nada. Los rangos llegan
+   hasta la fila 1000 para que las filas nuevas entren solas sin
+   recrear el gráfico. Si algo falla, se calla: los datos ya están
+   guardados y la sincronización sigue igual. */
+async function asegurarGraficasSheets(sheetId, gj){
+  try{
+    var tabs = {};
+    (gj.sheets || []).forEach(function(sh){ if(sh.properties) tabs[sh.properties.title] = sh; });
+    var tabGraf = tabs[SHEET_TAB_GRAFICAS];
+    if(tabGraf && tabGraf.charts && tabGraf.charts.length) return; /* ya están: no duplicar */
+    var grafId = tabGraf ? tabGraf.properties.sheetId : null;
+    if(grafId == null){
+      var cr = await sheetsFetch("https://sheets.googleapis.com/v4/spreadsheets/" + sheetId + ":batchUpdate",
+        { method:"POST", headers:{ "Content-Type":"application/json" },
+          body: JSON.stringify({ requests:[{ addSheet:{ properties:{ title: SHEET_TAB_GRAFICAS } } }] }) });
+      var cj = await cr.json().catch(function(){ return {}; });
+      if(!cr.ok) return;
+      grafId = cj.replies && cj.replies[0] && cj.replies[0].addSheet &&
+               cj.replies[0].addSheet.properties && cj.replies[0].addSheet.properties.sheetId;
+      if(grafId == null) return;
+    }
+    function rango(sid, col){ return { sheetId: sid, startRowIndex: 0, endRowIndex: 1000, startColumnIndex: col, endColumnIndex: col + 1 }; }
+    /* [título, pestaña de datos, columnas de datos, título del eje vertical] */
+    var GRAFICAS = [
+      ["Tensión y pulso", SHEET_TAB_TENSION, [1, 2, 3], "mmHg y pulso"],
+      ["Peso", SHEET_TAB_PESO, [1], "kg"],
+      ["Minutos andando", SHEET_TAB, [6], "Minutos"],
+      ["Horas de sueño", SHEET_TAB_SUENO, [1], "Horas"],
+      ["Oxígeno", SHEET_TAB_SPO2, [1], "%"],
+      ["Pasos", SHEET_TAB_PASOS, [1], "Pasos"],
+      ["Azúcar", SHEET_TAB_GLUCOSA, [1], "mg/dL"]
+    ];
+    var reqs = [];
+    GRAFICAS.forEach(function(g){
+      var tab = tabs[g[1]]; if(!tab) return;
+      var sid = tab.properties.sheetId;
+      reqs.push({ addChart:{ chart:{
+        spec:{ title: g[0], basicChart:{
+          chartType: "LINE", legendPosition: "BOTTOM_LEGEND", headerCount: 1,
+          axis:[ { position:"BOTTOM_AXIS", title:"Fecha" }, { position:"LEFT_AXIS", title: g[3] } ],
+          domains:[{ domain:{ sourceRange:{ sources:[ rango(sid, 0) ] } } }],
+          series: g[2].map(function(col){
+            return { series:{ sourceRange:{ sources:[ rango(sid, col) ] } }, targetAxis:"LEFT_AXIS" };
+          })
+        } },
+        position:{ overlayPosition:{
+          anchorCell:{ sheetId: grafId, rowIndex: reqs.length * 16, columnIndex: 0 },
+          widthPixels: 900, heightPixels: 360
+        } }
+      } } });
+    });
+    if(reqs.length) await sheetsFetch("https://sheets.googleapis.com/v4/spreadsheets/" + sheetId + ":batchUpdate",
+      { method:"POST", headers:{ "Content-Type":"application/json" }, body: JSON.stringify({ requests: reqs }) });
+  }catch(e){ /* las gráficas son un extra: nunca rompen el guardado */ }
+}
 async function saveToSheets(manual){
   /* v1.49: un guardado directo deja sin efecto el envío con retardo que estuviera esperando. */
   clearTimeout(sheetSaveTimer); sheetPendiente = false;
@@ -8975,7 +9064,7 @@ async function saveToSheets(manual){
     var psValues = pasosSheetValues(); await putSheetValuesConReintento(sheet.id, "'" + SHEET_TAB_PASOS + "'!A1:B" + psValues.length, psValues);
     var glValues = glucosaSheetValues(); await putSheetValuesConReintento(sheet.id, "'" + SHEET_TAB_GLUCOSA + "'!A1:B" + glValues.length, glValues);
     try{
-      var g = await sheetsFetch("https://sheets.googleapis.com/v4/spreadsheets/" + sheet.id + "?fields=sheets.properties");
+      var g = await sheetsFetch("https://sheets.googleapis.com/v4/spreadsheets/" + sheet.id + "?fields=sheets(properties,charts)"); /* v2.03: + charts para no duplicar gráficas */
       var gj = await g.json();
       var tabsPorTitulo = {};
       (gj.sheets || []).forEach(function(sh){ if(sh.properties) tabsPorTitulo[sh.properties.title] = sh.properties.sheetId; });
@@ -8998,6 +9087,7 @@ async function saveToSheets(manual){
           reqsFmt.push({ repeatCell:{ range:{ sheetId: tabAndarId, startRowIndex: i, endRowIndex: i + 1, startColumnIndex: 11, endColumnIndex: 12 }, cell:{ userEnteredFormat:{ backgroundColor: COLORES[luz], textFormat:{ bold: true } } }, fields:"userEnteredFormat(backgroundColor,textFormat)" } }); }
       }
       if(reqsFmt.length) await sheetsFetch("https://sheets.googleapis.com/v4/spreadsheets/" + sheet.id + ":batchUpdate", { method:"POST", headers:{ "Content-Type":"application/json" }, body: JSON.stringify({ requests: reqsFmt }) });
+      await asegurarGraficasSheets(sheet.id, gj); /* v2.03: pestaña «Gráficas», una sola vez */
     }catch(e){ /* el formato es opcional: los valores ya están guardados */ }
     localStorage.removeItem(SHEET_403_KEY);
     localStorage.setItem(SHEET_LAST_KEY, new Date().toLocaleString("es-ES"));
@@ -9624,17 +9714,23 @@ $("foto-tensiometro").addEventListener("change", async function(ev){
     $("foto-preview").innerHTML = '<img class="thumb" alt="Foto del tensiómetro" src="data:image/jpeg;base64,' + base64 + '">';
     var vals = await geminiReadTensiometer(base64);
     pendingTension = vals;
-    $("foto-resultado").innerHTML = '<div class="okbox"><h3 style="margin-top:0">He leído esto. ¿Es correcto?</h3>'
-      + '<p class="big-num">' + esc(vals.sistolica == null ? "—" : vals.sistolica) + ' / ' + esc(vals.diastolica == null ? "—" : vals.diastolica) + '</p>'
-      + '<p>Pulso: <b>' + esc(vals.pulso == null ? "—" : vals.pulso) + ' l.p.m.</b></p>'
+    var erroresFoto = erroresTension(vals.sistolica, vals.diastolica, vals.pulso);
+    var raro = function(campo, valor){ return erroresFoto.some(function(e){ return e.campo === campo; }) ? '<span class="valor-raro">⚠️ ' + esc(valor) + '</span>' : esc(valor); };
+    $("foto-resultado").innerHTML = '<div class="' + (erroresFoto.length ? "warnbox" : "okbox") + '"><h3 style="margin-top:0">' + (erroresFoto.length ? "He leído esto, pero hay un dato raro" : "He leído esto. ¿Es correcto?") + '</h3>'
+      + (erroresFoto.length ? '<p><b>⚠️ ' + erroresFoto.map(function(e){ return esc(e.texto); }).join("<br>") + '</b></p>' : '')
+      + '<p class="big-num">' + raro("la tensión alta", vals.sistolica == null ? "—" : vals.sistolica) + ' / ' + raro("la tensión baja", vals.diastolica == null ? "—" : vals.diastolica) + '</p>'
+      + '<p>Pulso: <b>' + raro("el pulso", vals.pulso == null ? "—" : vals.pulso) + ' l.p.m.</b></p>'
       + '<p class="muted">Foto hecha el ' + esc(fmtFechaHora(fotoFecha)) + '. Corrige la hora si no es esa:</p>'
       + '<label for="foto-tension-fecha">Fecha y hora de la toma</label><input id="foto-tension-fecha" type="datetime-local" value="' + esc(fmtLocalInput(fotoFecha)) + '">'
       + '<p class="muted">Revisa los números antes de guardar. Si alguno está mal, corrígelo a mano abajo.</p>'
-      + '<button class="btn green" id="btn-confirmar-tension">✅ Sí, guardar</button>'
+      + '<button class="btn green" id="btn-confirmar-tension">' + (erroresFoto.length ? "✏️ Corregir el dato raro" : "✅ Sí, guardar") + '</button>'
       + '<button class="btn secondary" id="btn-cancelar-tension">No, lo apunto a mano</button></div>';
     $("foto-resultado").scrollIntoView({ behavior: "smooth", block: "start" }); /* v1.33: bajar hasta los datos leidos */
     $("btn-confirmar-tension").addEventListener("click", function(){
       var f = $("foto-tension-fecha"); if(f && f.value) $("t-fecha").value = f.value; /* v1.39: la hora de la foto se puede corregir antes de guardar */
+      if(erroresFoto.length){ /* no se guarda: a corregir a mano con el aviso puesto */
+        if(vals.sistolica != null) $("t-sis").value = vals.sistolica; if(vals.diastolica != null) $("t-dia").value = vals.diastolica; if(vals.pulso != null) $("t-pulso").value = vals.pulso;
+        desplegarTensionManual(true); mostrarErroresTension(erroresFoto); return; }
       if(addTension(vals.sistolica, vals.diastolica, vals.pulso, "Leído de la foto del tensiómetro", "foto", enlaceFotoTensionPendiente())){ $("foto-resultado").innerHTML = ""; $("foto-preview").innerHTML = ""; pendingTension = null; if(document.activeElement) document.activeElement.blur(); goto("hoy"); /* v1.22: igual que al guardar a mano */ toast("Tensión guardada."); } });
     $("btn-cancelar-tension").addEventListener("click", function(){
       if(vals.sistolica != null) $("t-sis").value = vals.sistolica; if(vals.diastolica != null) $("t-dia").value = vals.diastolica; if(vals.pulso != null) $("t-pulso").value = vals.pulso;
