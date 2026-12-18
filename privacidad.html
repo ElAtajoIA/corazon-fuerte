@@ -2,12 +2,13 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'unsafe-inline'; img-src 'self' data:; object-src 'none'; base-uri 'self'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png" />
 <title>Política de Privacidad — Corazón Fuerte</title>
 <meta name="description" content="Cómo trata Corazón Fuerte tus datos de salud: tu pauta, tus marchas, tu tensión y tu pastillero se quedan en tu dispositivo y, si conectas Google, en tu propio Drive." />
 <meta name="robots" content="index, follow" />
-<link rel="canonical" href="https://corazon-fuerte.pages.dev/privacidad.html" />
+<link rel="canonical" href="https://corazonfuerte.app.ambitoweb.es/privacidad.html" />
 <style>
 body{font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;max-width:720px;margin:0 auto;padding:24px 16px;color:#1a1a1a;line-height:1.6}
 h1{color:#991B1B}h2{color:#C81E3A;margin-top:28px}
@@ -17,20 +18,20 @@ small{color:#666}
 </head>
 <body>
 <h1>Política de Privacidad — Corazón Fuerte</h1>
-<p><small>Última actualización: 27 de noviembre de 2026.</small></p>
+<p><small>Última actualización: 18 de diciembre de 2026.</small></p>
 <p>Corazón Fuerte es una aplicación gratuita y sencilla para personas que han sufrido un infarto o tienen insuficiencia cardiaca, con marcapasos o desfibrilador: registra tu pauta de andar, tu tensión y tu pulso, tu pastillero y qué hacer ante un dolor en el pecho. Está pensada para personas adultas (mayores de 18 años) y no está dirigida a menores.</p>
 
-<p><strong>No tenemos servidor propio y nada de tus datos llega a nosotros: se guardan solo en tu dispositivo y, si te conectas con Google, en tu propio Google Drive. Para que algunas funciones trabajen, la app envía solo lo necesario a los servicios que tú eliges (tu Drive, Gemini y Open Food Facts), como se explica abajo.</strong></p>
+<p><strong>Tus datos de salud se guardan en tu dispositivo y, si te conectas con Google, en tu propio Google Drive y tu propio Google Sheets: no llegan a nosotros. Solo hay dos excepciones, explicadas abajo: el código anónimo de aceptación del aviso de Alimentación, y —solo si activas los avisos con la app cerrada en la web— el nombre, la dosis y las horas de tus pastillas, que se envían a nuestro servidor de avisos solo para avisarte a tu hora. Para algunas funciones la app envía solo lo necesario a los servicios que tú eliges (tu Drive, Gemini y Open Food Facts).</strong></p>
 
 <h2>Dónde se guardan tus datos</h2>
-<p>Por defecto, tus datos se guardan en tu dispositivo. Solo si tú te conectas con Google, la app crea en tu Google Drive una carpeta llamada exactamente «Corazón Fuerte» y guarda allí el archivo de datos y copias con fecha. La app no tiene servidor propio para tus datos de salud. La aceptación del aviso de Alimentación queda guardada en tu dispositivo: solo la fecha de aceptación y un código anónimo, sin ningún dato personal ni de salud. No se envía a ningún servidor.</p>
+<p>Por defecto, tus datos se guardan en tu dispositivo. Solo si tú te conectas con Google, la app crea en tu Google Drive una carpeta llamada exactamente «Corazón Fuerte» y guarda allí el archivo de datos y copias con fecha. La aceptación del aviso de Alimentación se guarda en tu dispositivo y se envía a nuestro servidor de consentimiento solo la fecha de aceptación, un código anónimo generado en tu dispositivo, el nombre de la app y su versión, para dejar constancia de que aceptaste el aviso. Sin nombre, sin correo y sin datos de salud.</p>
 
 <h2>Avisos de las pastillas</h2>
-<p>La versión de Google Play programa los avisos de las pastillas en tu propio móvil. Los avisos no salen de tu teléfono ni se envían a ningún servidor.</p>
+<p>La versión de Google Play programa los avisos de las pastillas en tu propio móvil: no salen de tu teléfono. En la web, los avisos con la app cerrada son opcionales y vienen desactivados: solo si tú los activas en Configuración se envía a nuestro servidor de avisos tu suscripción de notificaciones, el nombre, la dosis y las horas de tus pastillas, los días que tocan y tu fecha de revisión, solo para enviarte el aviso a tu hora. Si no los activas, no se envía nada de eso, y al desactivarlos se borra tu suscripción de ese servidor.</p>
 
 <h2>Qué no hacemos</h2>
 <ul>
-<li>No vendemos tus datos ni los usamos para anuncios. Solo se envían a los servicios de Google y a Open Food Facts que se explican abajo, solo para que la app funcione, y nunca llegan a nosotros.</li>
+<li>No vendemos tus datos ni los usamos para anuncios. Solo salen de tu dispositivo hacia los servicios que se explican abajo, solo para que la app funcione.</li>
 <li>No hay anuncios ni seguimiento con fines publicitarios.</li>
 <li>No leemos tus correos, tus contactos ni otros archivos de tu Drive.</li>
 </ul>
@@ -40,21 +41,49 @@ small{color:#666}
 <li><strong>Tu pauta y tus registros:</strong> tu pauta de ejercicio, tus marchas, tu tensión y tu pulso, tus medicinas y tus episodios. Tú los rellenas y los confirmas antes de guardar. Nada se guarda sin tu confirmación.</li>
 <li><strong>Productos comprobados con el semáforo:</strong> el producto, los valores leídos, la luz que salió y el motivo, y los criterios que tú marcas (tus límites de sal y grasas saturadas, tus pautas propias y los ingredientes a evitar). Tú los confirmas antes de guardar.</li>
 <li><strong>Código de barras:</strong> si escaneas un código de barras, el código se envía a Open Food Facts (world.openfoodfacts.org) para buscar el producto. Open Food Facts no recibe ningún dato personal tuyo.</li>
+<li><strong>Fotos guardadas en tu Drive (solo si tú lo activas):</strong> si enciendes en Configuración la opción «Guardar las fotos en mi Drive», las fotos que haces con la app (el tensiómetro, los alimentos y las cajas de medicina) se guardan en tu propio Google Drive, en la carpeta «Corazón Fuerte» y dentro «Fotos», separadas por tipo. Solo tú puedes verlas y puedes borrarlas cuando quieras desde tu Drive. Si no activas la opción, no se guarda ninguna foto.</li>
 <li><strong>Foto del tensiómetro:</strong> si eliges leerla con Gemini, la foto se envía al servicio de Gemini para interpretarla, usando tu propia clave de Gemini. Los valores leídos se te enseñan para que los confirmes antes de guardarlos.</li>
 <li><strong>Dictado por voz:</strong> si usas el dictado por voz, el audio se envía al servicio de reconocimiento de voz de Google para transcribirlo. No guardamos el audio.</li>
 <li><strong>Clave de Gemini (opcional):</strong> si la usas, es tu propia clave, se guarda solo en tu navegador y nunca se incluye en el archivo de datos, en las copias exportadas ni en Google Drive.</li>
 <li><strong>Cuenta de Google (solo si te conectas):</strong> solo se usa para guardar tus datos en tu propio Google Drive, con el permiso para guardar solo los archivos que crea esta app. No se accede a otros archivos de tu Drive.</li>
-<li><strong>Aceptación del aviso de Alimentación:</strong> cuando aceptas el aviso de Alimentación, la app guarda solo la fecha de aceptación y un código anónimo generado en tu dispositivo. La aceptación queda guardada en tu dispositivo y no se envía a ningún servidor. Sin nombre, sin correo y sin datos de salud.</li>
+<li><strong>Aceptación del aviso de Alimentación:</strong> cuando aceptas el aviso de Alimentación, la app guarda la fecha de aceptación y un código anónimo generado en tu dispositivo, y envía solo esa fecha, ese código, el nombre de la app y su versión a nuestro servidor de consentimiento, para dejar constancia de la aceptación. Sin nombre, sin correo y sin datos de salud.</li>
+<li><strong>Ubicación (solo si tú la usas):</strong> si pulsas el botón de ubicación de emergencia, tu ubicación se envía por SMS o WhatsApp a los contactos de emergencia que tú has añadido. Si diste permiso de ubicación, la app puede enviar tus coordenadas a Nominatim (OpenStreetMap) solo para saber tu comunidad autónoma y mostrarte el número de emergencias que te toca (061 o 112).</li>
 </ul>
 
 <h2>Uso de la IA (Gemini)</h2>
 <p>Google no utiliza el contenido que envías a Gemini para mejorar sus productos cuando usas la app desde España o el resto del Espacio Económico Europeo, Suiza o Reino Unido, aunque uses la cuota gratuita. Así lo establecen las <a href="https://aistudio.google.com/docs/terms">condiciones de la API de Gemini</a>.</p>
 
+<h2>Uso limitado de los datos de Google (Limited Use)</h2>
+<p><strong>Corazón Fuerte cumple los requisitos de uso limitado (Limited Use) de Google:</strong> tus datos de Google Drive y Google Sheets no se usan, no se transfieren ni se venden para crear, entrenar o mejorar modelos de inteligencia artificial generales. La inteligencia artificial de la app (Gemini, con tu propia clave) solo procesa lo necesario para la función que tú pides en ese momento, como leer la foto de tu tensiómetro o responder a tu pregunta en CorazónIA.</p>
+<p lang="en"><strong>Limited Use disclosure:</strong> The use of raw or derived user data received from Workspace APIs will adhere to the <a href="https://developers.google.com/workspace/workspace-api-user-data-developer-policy">Google User Data Policy</a>, including the Limited Use requirements.</p>
+
+<h2>Con quién se comparten tus datos</h2>
+<p>No compartimos tus datos con nadie para publicidad ni los vendemos. Tus datos solo salen de tu dispositivo hacia estos servicios, y solo cuando tú usas esa función:</p>
+<ul>
+<li><strong>Google Drive y Google Sheets (tu propia cuenta de Google):</strong> si te conectas con Google, tus registros se guardan en tu propio Drive y en una hoja de cálculo de tu propio Google Sheets, para que los tengas guardados y los puedas ver o compartir tú con quien quieras, por ejemplo tu médico. Esos datos quedan en tu cuenta, no en la nuestra: nosotros no recibimos copia ni podemos verlos.</li>
+<li><strong>Gemini (Google):</strong> solo si pones tu propia clave de Gemini y usas una función de IA, como leer la foto del tensiómetro o preguntar a CorazónIA. Se envía solo lo necesario para esa función, con tu clave.</li>
+<li><strong>Reconocimiento de voz de Google:</strong> solo si usas el dictado por voz, el audio se envía a Google para pasarlo a texto. No guardamos el audio.</li>
+<li><strong>Open Food Facts:</strong> solo si escaneas un código de barras, se envía el código del producto para buscarlo. No se envía ningún dato personal ni de salud.</li>
+<li><strong>Nuestros servidores de apoyo (Cloudflare Workers):</strong> uno intercambia el código de entrada de Google por tu sesión cuando te conectas (sin datos de salud); otro guarda la constancia anónima de aceptación del aviso de Alimentación (fecha, código anónimo, app y versión); y el de avisos solo recibe tu suscripción y el nombre, la dosis y las horas de tus pastillas si activas los avisos con la app cerrada en la web, como se explica arriba.</li>
+<li><strong>Nominatim (OpenStreetMap):</strong> solo si diste permiso de ubicación, tus coordenadas, para saber tu comunidad autónoma. Y tus contactos de emergencia reciben tu ubicación solo cuando tú pulsas el botón de ubicación, por SMS o WhatsApp.</li>
+</ul>
+<p>Ningún otro tercero recibe tus datos. Salvo lo explicado de los avisos opcionales con la app cerrada, el editor de la app no recibe, no ve y no guarda tus datos de salud.</p>
+
+<h2>Cómo se protegen tus datos sensibles</h2>
+<ul>
+<li><strong>Tus datos, en tu cuenta:</strong> tus registros se quedan en tu dispositivo y, si te conectas, en tu propio Google Drive y tu propio Google Sheets. Nuestros servidores de apoyo solo guardan lo explicado arriba: la constancia anónima de aceptación y, si activas los avisos web con la app cerrada, tu suscripción y el horario de tus pastillas.</li>
+<li><strong>Cifrado en tránsito:</strong> todo lo que viaja entre la app y Google, Open Food Facts o nuestros servidores de apoyo va cifrado con HTTPS. Tu clave de Gemini viaja en la cabecera de la petición, nunca en la dirección (URL).</li>
+<li><strong>Permiso mínimo de Google:</strong> la app solo puede ver y tocar los archivos que ella misma crea en tu Drive (permiso drive.file) y la hoja de cálculo que ella misma crea (permiso de Sheets). No puede leer tu correo, tus contactos ni el resto de tu Drive.</li>
+<li><strong>Tú confirmas antes de guardar:</strong> lo que lee la IA se te enseña y nada se guarda sin tu confirmación.</li>
+<li><strong>Tu clave de Gemini se queda en tu navegador:</strong> nunca se guarda en Drive ni en las copias exportadas.</li>
+<li><strong>Tú mandas:</strong> puedes desconectar Google y borrar todos los datos desde Configuración, y borrar la carpeta «Corazón Fuerte» y la hoja de tu Drive cuando quieras.</li>
+</ul>
+
 <h2>Control del usuario</h2>
-<p>Tus datos se guardan solo mientras tú los guardes: en tu dispositivo y en tu Drive. No tenemos copia. Puedes borrarlos todos desde Configuración («Borrar todos los datos»), desconectar Google y borrar la carpeta «Corazón Fuerte» de tu Drive. Puedes borrar tus registros desde la propia app, borrar tu clave de Gemini desde Configuración y desconectar Google en cualquier momento con el botón «Desconectar Google» de Configuración. Si pierdes el dispositivo y no estabas conectado a Google Drive, los datos guardados solo en ese dispositivo se pierden.</p>
+<p>Tus datos se guardan solo mientras tú los guardes: en tu dispositivo y en tu Drive. No tenemos copia de tus registros; de la constancia anónima de aceptación y de la suscripción de avisos web, lo explicado arriba (la suscripción se borra al desactivar los avisos). Puedes borrarlos todos desde Configuración («Borrar todos los datos»), desconectar Google y borrar la carpeta «Corazón Fuerte» de tu Drive. Puedes borrar tus registros desde la propia app, borrar tu clave de Gemini desde Configuración y desconectar Google en cualquier momento con el botón «Desconectar Google» de Configuración. Si pierdes el dispositivo y no estabas conectado a Google Drive, los datos guardados solo en ese dispositivo se pierden.</p>
 
 <h2>Salud</h2>
-<p>Todo lo que muestra esta app es orientativo. Ante cualquier duda, consulta con tu médico. Esta app no sustituye el consejo de tu médico. Tu pauta y tu protocolo ante el dolor en el pecho son los que te ha pautado tu médico o tu unidad de rehabilitación. Ante un dolor en el pecho, sigue tu protocolo y llama al 112.</p>
+<p>Todo lo que muestra esta app es orientativo. Ante cualquier duda, consulta con tu médico. Esta app no sustituye el consejo de tu médico. Tu pauta y tu protocolo ante el dolor en el pecho son los que te ha pautado tu médico o tu unidad de rehabilitación. Ante un dolor en el pecho, sigue tu protocolo y llama al número de emergencias de tu comunidad (061 o 112; el botón rojo de la app muestra el que te toca según la comunidad que hayas elegido).</p>
 
 <h2>Contacto</h2>
 <p>Para preguntas sobre esta política, contacta con el editor de la app. Correo de contacto: ofertakasnet@gmail.com. Editor: AmbitoWeb.es. También puedes escribirnos desde la sección Configuración de Corazón Fuerte.</p>

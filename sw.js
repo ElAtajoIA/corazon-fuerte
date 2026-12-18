@@ -3,7 +3,7 @@
    (display standalone) y que la app abra aunque falle la conexión.
    Solo cachea los ficheros propios de la app: nunca intercepta las
    llamadas a Google (Drive, Gemini), que siempre van directas a la red. */
-var CACHE = "corazon-fuerte-pwa-v1.75";
+var CACHE = "corazon-fuerte-pwa-v2.10";
 var CORE = [
   "./index.html",
   "./manifest.webmanifest",
@@ -82,23 +82,43 @@ self.addEventListener("push", function (event) {
     }
   } catch (e) { /* sin datos: aviso genérico */ }
   if (!data.body) data.body = "Tienes un aviso de Corazón Fuerte.";
+  /* v1.80 (AVISO): el tag viaja también en notification.data, para que al
+     pulsar el aviso se sepa de qué pastilla es. El tag de pastilla es
+     "pastilla-<pi>:<nombre>:<HH:MM>-<fecha>". */
   event.waitUntil(
-    self.registration.showNotification(data.title, { body: data.body, tag: data.tag, icon: "./icon-192.png", badge: "./icon-192.png" })
+    self.registration.showNotification(data.title, { body: data.body, tag: data.tag, data: { tag: data.tag }, icon: "./icon-192.png", badge: "./icon-192.png" })
   );
 });
 
+/* v1.80 (AVISO): al pulsar el aviso de una pastilla se abre «Tu día» con
+   la medicación de esa comida desplegada (antes se abría el Pastillero).
+   La hora de la toma sale del tag: <12:00 desayuno, <18:00 comida, si no
+   cena. Sin tag de pastilla (revisión, prueba), se abre «Tu día» con la
+   medicación visible. */
+function urlAvisoDesdeTag(tag){
+  var med = "todas";
+  if (tag && tag.indexOf("pastilla-") === 0) {
+    var m = tag.match(/(\d{2}):(\d{2})-\d{4}-\d{2}-\d{2}$/);
+    if (m) {
+      var min = parseInt(m[1], 10) * 60 + parseInt(m[2], 10);
+      med = min < 720 ? "medicacion-desayuno" : (min < 1080 ? "medicacion-comida" : "medicacion-cena");
+    }
+  }
+  return "./index.html?med=" + med + "#hoy";
+}
 self.addEventListener("notificationclick", function (event) {
   event.notification.close();
+  var url = urlAvisoDesdeTag((event.notification.data && event.notification.data.tag) || event.notification.tag);
   event.waitUntil(
     clients.matchAll({ type: "window", includeUncontrolled: true }).then(function (list) {
       for (var i = 0; i < list.length; i++) {
         if (list[i].url.indexOf("index.html") >= 0 || list[i].url.replace(/\/$/, "").indexOf(self.location.origin) === 0) {
           list[i].focus();
-          list[i].navigate("./index.html#pastillero");
+          list[i].navigate(url);
           return list[i];
         }
       }
-      return clients.openWindow("./index.html#pastillero");
+      return clients.openWindow(url);
     })
   );
 });
